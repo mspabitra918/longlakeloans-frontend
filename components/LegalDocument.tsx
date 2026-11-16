@@ -137,7 +137,7 @@ export default function LegalDocument({ id }: { id: string }) {
               >
                 {companyContact.phones.local.display}
               </a>{" "}
-              (local).
+              {/* (local). */}
             </div>
           </article>
         </div>

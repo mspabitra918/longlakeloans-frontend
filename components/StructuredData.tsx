@@ -51,7 +51,7 @@ export const financialProductSchema = {
   amount: {
     "@type": "MonetaryAmount",
     currency: "USD",
-    minValue: 1000,
+    minValue: 2000,
     maxValue: 35000,
   },
   loanTerm: {

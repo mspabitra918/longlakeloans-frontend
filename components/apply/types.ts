@@ -67,7 +67,7 @@ export type ApplicationFormData = {
   };
 };
 
-export const MIN_AMOUNT = 1000;
+export const MIN_AMOUNT = 2000;
 export const MAX_AMOUNT = 35000;
 
 // Numeric fields start as NaN so "not answered yet" is distinguishable from 0

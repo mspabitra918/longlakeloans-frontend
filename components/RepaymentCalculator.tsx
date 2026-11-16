@@ -32,7 +32,7 @@ export default function RepaymentCalculator() {
           </div>
           <input
             type="range"
-            min="1000"
+            min="2000"
             max="35000"
             step="500"
             value={loanAmount}
@@ -41,7 +41,7 @@ export default function RepaymentCalculator() {
             className="w-full mt-4 accent-brand cursor-pointer"
           />
           <div className="flex justify-between text-xs text-muted mt-1">
-            <span>$1,000</span>
+            <span>$2,000</span>
             <span>$35,000</span>
           </div>
         </div>

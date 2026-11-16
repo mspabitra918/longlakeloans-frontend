@@ -88,7 +88,7 @@ export const agreements: Agreement[] = [
     sections: [
       {
         heading: "Funding Entity Information",
-        body: "LongLake Loans acts as the funding entity for approved personal loans. Upon completion of banking verification and a live underwriter specialist call, your signed loan agreement is processed directly by our internal funding officers. Loan amounts range from $1,000 to $35,000 with Annual Percentage Rates (APR) starting at 10%, fixed for the life of the loan. Final APR and terms are determined by the applicant's creditworthiness, income, and requested loan purpose (e.g., auto repair, emergency, major purchase, or rent).",
+        body: "LongLake Loans acts as the funding entity for approved personal loans. Upon completion of banking verification and a live underwriter specialist call, your signed loan agreement is processed directly by our internal funding officers. Loan amounts range from $2,000 to $35,000 with Annual Percentage Rates (APR) starting at 10%, fixed for the life of the loan. Final APR and terms are determined by the applicant's creditworthiness, income, and requested loan purpose (e.g., auto repair, emergency, major purchase, or rent).",
       },
     ],
   },

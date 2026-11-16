@@ -71,7 +71,7 @@ export default function RatesAndFeesPage() {
           <SectionHeader
             eyebrow="01 — Interest rates"
             title="Fixed Rates for the Life of Your Loan"
-            text="Your rate is based on your unique credit profile, income, and loan term, and it will never change after you sign. We offer loan amounts ranging from $1,000 to $35,000 with flexible repayment terms of 12 to 60 months. With Annual Percentage Rates (APR) starting at 10%, you can confidently budget for your monthly payments without worrying about fluctuating interest charges."
+            text="Your rate is based on your unique credit profile, income, and loan term, and it will never change after you sign. We offer loan amounts ranging from $2,000 to $35,000 with flexible repayment terms of 12 to 60 months. With Annual Percentage Rates (APR) starting at 10%, you can confidently budget for your monthly payments without worrying about fluctuating interest charges."
           />
         </div>
       </section>

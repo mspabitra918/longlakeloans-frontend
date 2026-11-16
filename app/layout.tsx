@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "LongLake Loans | Personal Loans in 3 Simple Steps",
   description:
-    "Transparent personal loans from $1,000 to $35,000 with no origination fees and same-day funding.",
+    "Transparent personal loans from $2,000 to $35,000 with no origination fees and same-day funding.",
   openGraph: {
     type: "website",
     siteName: "LongLake Loans",

@@ -179,7 +179,7 @@ export default function HomeLandingPage() {
         <div className={`${container} pt-20 pb-24 sm:pt-16`}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-7">
-              <Eyebrow>Personal loans · $1,000 – $35,000</Eyebrow>
+              <Eyebrow>Personal loans · $2,000 – $35,000</Eyebrow>
               <h1 className="mt-6 text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-ink">
                 Fast Personal Loans for Unexpected Expenses Nationwide
               </h1>
@@ -242,7 +242,7 @@ export default function HomeLandingPage() {
                   </div>
                   <input
                     type="range"
-                    min="1000"
+                    min="2000"
                     max="35000"
                     step="500"
                     value={loanAmount}
@@ -251,7 +251,7 @@ export default function HomeLandingPage() {
                     className="range-brand w-full mt-4 cursor-pointer"
                   />
                   <div className="flex justify-between text-xs text-muted mt-1">
-                    <span>$1,000</span>
+                    <span>$2,000</span>
                     <span>$35,000</span>
                   </div>
                 </div>

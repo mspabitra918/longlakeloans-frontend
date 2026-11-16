@@ -66,10 +66,8 @@ export default function ContactPage() {
           {/* Office Block */}
           <div className="py-10 md:px-8">
             <Eyebrow>Office</Eyebrow>
-            <address className="mt-4 text-lg font-medium not-italic wrap-break-word">
-              626 Wilshire Blvd - 5th Floor, Ste 575
-              <br />
-              Los Angeles, CA 90017
+            <address className="mt-4 w-max max-w-full text-lg font-medium not-italic break-words">
+              626 Wilshire Blvd - 5th Floor, Ste 575, Los Angeles, CA 90017
             </address>
             <p className="mt-2 text-sm text-muted">
               Visits by appointment only. Serving the entire USA directly from

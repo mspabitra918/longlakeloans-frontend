@@ -94,7 +94,7 @@ export default function Footer() {
               <p className="text-muted">{companyContact.address}</p>
 
               <div>
-                <p className="text-sm text-muted">Local</p>
+                {/* <p className="text-sm text-muted">Local</p> */}
                 <a
                   href={companyContact.phones.local.href}
                   className="text-muted transition-colors hover:text-ink"

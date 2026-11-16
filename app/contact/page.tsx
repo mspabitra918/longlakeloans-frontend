@@ -41,7 +41,7 @@ export default function ContactPage() {
                 href="tel:+17472025223"
                 className="block text-lg font-medium underline-offset-4 hover:underline wrap-break-word"
               >
-                Local: (747) 202-5223
+                (747) 202-5223
               </a>
             </div>
             <p className="mt-2 text-sm text-muted">

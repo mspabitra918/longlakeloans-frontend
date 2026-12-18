@@ -113,7 +113,10 @@ function validatePersonal({ personal: p }: ApplicationFormData): Errors {
   return e;
 }
 
-function validateEmployment({ employment: em }: ApplicationFormData): Errors {
+function validateEmployment({
+  employment: em,
+  personal,
+}: ApplicationFormData): Errors {
   const e: Errors = {};
   if (!em.employmentStatus)
     e["employment.employmentStatus"] = "Select your employment status";
@@ -132,6 +135,12 @@ function validateEmployment({ employment: em }: ApplicationFormData): Errors {
       em.employerPhone.length !== 10
     )
       e["employment.employerPhone"] = "Enter a 10-digit phone number";
+    else if (
+      em.employmentStatus !== "self_employed" &&
+      em.employerPhone === personal.phone
+    )
+      e["employment.employerPhone"] =
+        "Employer phone can't be the same as your mobile phone";
   }
 
   if (!em.payFrequency)

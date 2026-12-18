@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
+  CalendarClock,
   Check,
   Clock,
   Loader2,
@@ -99,10 +100,31 @@ type StepProps = {
 
 const numberValue = (n: number) => (Number.isNaN(n) ? "" : String(n));
 
+// const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://localhost:5001";
+
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "https://api.longlakeloans.com";
 
 type SubmitResult = { applicationId: string; status: string };
+
+// The applicant's email or phone was used on an application in the last 90
+// days; the backend sends when they may apply again.
+type Cooldown = {
+  message: string;
+  eligibleAt: string;
+  emailMatched: boolean;
+  phoneMatched: boolean;
+};
+
+class SubmitError extends Error {
+  constructor(
+    message: string,
+    readonly field?: string,
+    readonly cooldown?: Cooldown,
+  ) {
+    super(message);
+  }
+}
 
 // Posts the whole wizard in one request. Unanswered numeric fields are NaN,
 // which JSON sends as null — the backend treats that as "not provided".
@@ -123,8 +145,19 @@ async function submitApplication(
   }
   const body = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(
-      body.error ?? "Something went wrong submitting your application.",
+    const message =
+      body.error ?? "Something went wrong submitting your application.";
+    if (body.code === "APPLICATION_COOLDOWN") {
+      throw new SubmitError(message, undefined, {
+        message,
+        eligibleAt: body.eligibleAt,
+        emailMatched: !!body.emailMatched,
+        phoneMatched: !!body.phoneMatched,
+      });
+    }
+    throw new SubmitError(
+      message,
+      typeof body.field === "string" ? body.field : undefined,
     );
   }
   return { applicationId: body.applicationId, status: body.status };
@@ -142,6 +175,7 @@ export default function ApplicationForm({
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [result, setResult] = useState<SubmitResult | null>(null);
+  const [cooldown, setCooldown] = useState<Cooldown | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
 
   const step = steps[current];
@@ -203,7 +237,20 @@ export default function ApplicationForm({
     try {
       setResult(await submitApplication(data));
     } catch (err) {
-      setSubmitError((err as Error).message);
+      const error = err as SubmitError;
+      const fieldStep = error.field
+        ? steps.findIndex((s) => error.field?.startsWith(`${s.id}.`))
+        : -1;
+      if (error.cooldown) {
+        setCooldown(error.cooldown);
+      } else if (fieldStep !== -1 && error.field) {
+        // The server rejected a specific field (e.g. under 18): show the
+        // message on that field, on its step.
+        setCurrent(fieldStep);
+        setErrors({ [error.field]: error.message });
+      } else {
+        setSubmitError(error.message);
+      }
     } finally {
       setSubmitting(false);
     }
@@ -227,6 +274,73 @@ export default function ApplicationForm({
       }
     }
   }, [searchParams]);
+
+  if (cooldown) {
+    const eligibleDate = new Date(cooldown.eligibleAt);
+    const what =
+      cooldown.emailMatched && cooldown.phoneMatched
+        ? "email address and phone number are"
+        : cooldown.emailMatched
+          ? "email address is"
+          : "phone number is";
+    return (
+      <div
+        ref={topRef}
+        className="max-w-2xl mx-auto border border-line p-10 sm:p-14"
+      >
+        <CalendarClock className="w-10 h-10 text-accent" strokeWidth={1.5} />
+        <h2 className="mt-8 text-3xl sm:text-4xl font-semibold tracking-tight">
+          You&apos;ve already applied.
+        </h2>
+        <p className="mt-4 text-base text-body leading-relaxed">
+          This {what} already registered with an application. Only one
+          application is allowed every 90 days, whatever its outcome, so you
+          can&apos;t apply for a new loan until{" "}
+          <span className="text-ink font-medium">
+            {Number.isNaN(eligibleDate.getTime())
+              ? "90 days have passed"
+              : eligibleDate.toLocaleDateString("en-US", {
+                  month: "long",
+                  day: "numeric",
+                  year: "numeric",
+                })}
+          </span>
+          .
+        </p>
+        <dl className="mt-10 border-t border-line text-sm">
+          {[
+            ...(cooldown.emailMatched ? [["Email", data.personal.email]] : []),
+            ...(cooldown.phoneMatched
+              ? [["Phone", formatPhone(data.personal.phone)]]
+              : []),
+          ].map(([label, value]) => (
+            <div
+              key={label}
+              className="flex justify-between gap-4 py-3 border-b border-line"
+            >
+              <dt className="text-body">{label}</dt>
+              <dd className="font-medium text-right break-all">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-6 text-sm text-body leading-relaxed">
+          Already have an application in progress? You can track it, or{" "}
+          <Link href="/contact" className="text-ink underline">
+            contact us
+          </Link>{" "}
+          if you need help with it.
+        </p>
+        <div className="mt-10 flex flex-col sm:flex-row gap-3">
+          <Link href="/" className={buttonPrimary}>
+            Back to home
+          </Link>
+          <Link href="/track-loan" className={buttonSecondary}>
+            Track my application
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   if (result) {
     return (

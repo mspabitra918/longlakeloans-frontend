@@ -17,6 +17,8 @@ import { companyContact } from "@/components/CompanyContact";
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "https://api.longlakeloans.com";
 
+// const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://localhost:5001"; // For local development with the backend running on localhost
+
 type Mode = "verify" | "reconnect";
 
 // Statuses the backend refuses bank verification for (see routes/bankVerification.ts)
